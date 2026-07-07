@@ -1,0 +1,1805 @@
+{
+  "summary": {
+    "battery_rows": 1594,
+    "session_rows": 3395,
+    "avg_soc": 45.35,
+    "avg_charge_time": 2.84,
+    "avg_kwh": 5.81,
+    "avg_fee": 0.12,
+    "max_temperature": 37.0,
+    "min_temperature": 31.0
+  },
+  "battery": {
+    "voltage_current": [
+      {
+        "hour": "2019-07-26 11:00",
+        "avg_pack_voltage": 326.73,
+        "avg_charge_current": 22.5
+      },
+      {
+        "hour": "2019-07-26 12:00",
+        "avg_pack_voltage": 330.95,
+        "avg_charge_current": 22.5
+      },
+      {
+        "hour": "2019-07-26 13:00",
+        "avg_pack_voltage": 340.08,
+        "avg_charge_current": 22.5
+      },
+      {
+        "hour": "2019-07-26 14:00",
+        "avg_pack_voltage": 352.79,
+        "avg_charge_current": 22.5
+      },
+      {
+        "hour": "2019-07-27 00:00",
+        "avg_pack_voltage": 327.89,
+        "avg_charge_current": 73.73
+      }
+    ],
+    "temperature": [
+      {
+        "hour": "2019-07-26 11:00",
+        "max_temperature": 33.0,
+        "min_temperature": 31.0
+      },
+      {
+        "hour": "2019-07-26 12:00",
+        "max_temperature": 36.0,
+        "min_temperature": 32.0
+      },
+      {
+        "hour": "2019-07-26 13:00",
+        "max_temperature": 37.0,
+        "min_temperature": 34.0
+      },
+      {
+        "hour": "2019-07-26 14:00",
+        "max_temperature": 37.0,
+        "min_temperature": 35.0
+      },
+      {
+        "hour": "2019-07-27 00:00",
+        "max_temperature": 36.0,
+        "min_temperature": 34.0
+      }
+    ],
+    "soc_temperature": [
+      {
+        "segment": "0-20%",
+        "avg_max_temperature": 32.88,
+        "avg_min_temperature": 31.0,
+        "count": 118
+      },
+      {
+        "segment": "20-40%",
+        "avg_max_temperature": 33.84,
+        "avg_min_temperature": 32.07,
+        "count": 536
+      },
+      {
+        "segment": "40-60%",
+        "avg_max_temperature": 36.14,
+        "avg_min_temperature": 33.96,
+        "count": 519
+      },
+      {
+        "segment": "60-80%",
+        "avg_max_temperature": 37.0,
+        "avg_min_temperature": 35.0,
+        "count": 421
+      }
+    ],
+    "soc_temperature_variance": [
+      {
+        "segment": "0-20%",
+        "avg_max_temperature": 32.88,
+        "avg_min_temperature": 31.0,
+        "max_temperature_variance": 0.1,
+        "min_temperature_variance": 0.0,
+        "record_count": 118
+      },
+      {
+        "segment": "20-40%",
+        "avg_max_temperature": 33.84,
+        "avg_min_temperature": 32.07,
+        "max_temperature_variance": 0.62,
+        "min_temperature_variance": 0.6,
+        "record_count": 536
+      },
+      {
+        "segment": "40-60%",
+        "avg_max_temperature": 36.14,
+        "avg_min_temperature": 33.96,
+        "max_temperature_variance": 0.5,
+        "min_temperature_variance": 0.35,
+        "record_count": 519
+      },
+      {
+        "segment": "60-80%",
+        "avg_max_temperature": 37.0,
+        "avg_min_temperature": 35.0,
+        "max_temperature_variance": 0.0,
+        "min_temperature_variance": 0.0,
+        "record_count": 421
+      }
+    ],
+    "energy_capacity": [
+      {
+        "hour": "2019-07-26 11:00",
+        "total_available_energy": 3060.48,
+        "total_available_capacity": 9203.11,
+        "record_count": 317
+      },
+      {
+        "hour": "2019-07-26 12:00",
+        "total_available_energy": 7307.58,
+        "total_available_capacity": 21971.49,
+        "record_count": 450
+      },
+      {
+        "hour": "2019-07-26 13:00",
+        "total_available_energy": 10828.88,
+        "total_available_capacity": 32556.19,
+        "record_count": 450
+      },
+      {
+        "hour": "2019-07-26 14:00",
+        "total_available_energy": 11465.19,
+        "total_available_capacity": 34468.5,
+        "record_count": 369
+      },
+      {
+        "hour": "2019-07-27 00:00",
+        "total_available_energy": 73.27,
+        "total_available_capacity": 220.3,
+        "record_count": 8
+      }
+    ],
+    "current_stats": [
+      {
+        "hour": "2019-07-26 11:00",
+        "avg_charge_current": 22.5,
+        "max_charge_current": 22.5,
+        "record_count": 317
+      },
+      {
+        "hour": "2019-07-26 12:00",
+        "avg_charge_current": 22.5,
+        "max_charge_current": 22.5,
+        "record_count": 450
+      },
+      {
+        "hour": "2019-07-26 13:00",
+        "avg_charge_current": 22.5,
+        "max_charge_current": 22.5,
+        "record_count": 450
+      },
+      {
+        "hour": "2019-07-26 14:00",
+        "avg_charge_current": 22.5,
+        "max_charge_current": 22.5,
+        "record_count": 369
+      },
+      {
+        "hour": "2019-07-27 00:00",
+        "avg_charge_current": 73.73,
+        "max_charge_current": 73.8,
+        "record_count": 8
+      }
+    ],
+    "cell_voltage": [
+      {
+        "hour": "2019-07-26 11:00",
+        "max_cell_voltage": 3.638,
+        "min_cell_voltage": 3.623,
+        "record_count": 317
+      },
+      {
+        "hour": "2019-07-26 12:00",
+        "max_cell_voltage": 3.685,
+        "min_cell_voltage": 3.671,
+        "record_count": 450
+      },
+      {
+        "hour": "2019-07-26 13:00",
+        "max_cell_voltage": 3.787,
+        "min_cell_voltage": 3.76,
+        "record_count": 450
+      },
+      {
+        "hour": "2019-07-26 14:00",
+        "max_cell_voltage": 3.927,
+        "min_cell_voltage": 3.898,
+        "record_count": 369
+      },
+      {
+        "hour": "2019-07-27 00:00",
+        "max_cell_voltage": 3.664,
+        "min_cell_voltage": 3.631,
+        "record_count": 8
+      }
+    ],
+    "voltage_current_change_rate": [
+      {
+        "hour": "2019-07-26 11:00",
+        "pack_voltage_change": 5.1,
+        "charge_current_change": 0.0,
+        "record_count": 317
+      },
+      {
+        "hour": "2019-07-26 12:00",
+        "pack_voltage_change": 5.4,
+        "charge_current_change": 0.0,
+        "record_count": 450
+      },
+      {
+        "hour": "2019-07-26 13:00",
+        "pack_voltage_change": 12.8,
+        "charge_current_change": 0.0,
+        "record_count": 450
+      },
+      {
+        "hour": "2019-07-26 14:00",
+        "pack_voltage_change": 11.9,
+        "charge_current_change": 0.0,
+        "record_count": 369
+      },
+      {
+        "hour": "2019-07-27 00:00",
+        "pack_voltage_change": 1.4,
+        "charge_current_change": -0.1,
+        "record_count": 8
+      }
+    ],
+    "hourly_soc": [
+      {
+        "hour": 0,
+        "avg_soc": 20.25,
+        "count": 8
+      },
+      {
+        "hour": 11,
+        "avg_soc": 21.33,
+        "count": 317
+      },
+      {
+        "hour": 12,
+        "avg_soc": 35.86,
+        "count": 450
+      },
+      {
+        "hour": 13,
+        "avg_soc": 53.14,
+        "count": 450
+      },
+      {
+        "hour": 14,
+        "avg_soc": 68.61,
+        "count": 369
+      }
+    ],
+    "soc_heatmap": [
+      {
+        "date": "2019-07-26",
+        "hour": 11,
+        "avg_soc": 21.33
+      },
+      {
+        "date": "2019-07-26",
+        "hour": 12,
+        "avg_soc": 35.86
+      },
+      {
+        "date": "2019-07-26",
+        "hour": 13,
+        "avg_soc": 53.14
+      },
+      {
+        "date": "2019-07-26",
+        "hour": 14,
+        "avg_soc": 68.61
+      },
+      {
+        "date": "2019-07-27",
+        "hour": 0,
+        "avg_soc": 20.25
+      }
+    ],
+    "charging_rate": [
+      {
+        "hour": 0,
+        "avg_soc_rate": 51.43,
+        "count": 7
+      },
+      {
+        "hour": 11,
+        "avg_soc_rate": 17.09,
+        "count": 316
+      },
+      {
+        "hour": 12,
+        "avg_soc_rate": 17.2,
+        "count": 450
+      },
+      {
+        "hour": 13,
+        "avg_soc_rate": 17.2,
+        "count": 450
+      },
+      {
+        "hour": 14,
+        "avg_soc_rate": 17.07,
+        "count": 369
+      }
+    ],
+    "soc_charge_rate": [
+      {
+        "hour": 0,
+        "avg_soc_charge_rate": 0.86,
+        "record_count": 7
+      },
+      {
+        "hour": 11,
+        "avg_soc_charge_rate": 0.28,
+        "record_count": 316
+      },
+      {
+        "hour": 12,
+        "avg_soc_charge_rate": 0.29,
+        "record_count": 450
+      },
+      {
+        "hour": 13,
+        "avg_soc_charge_rate": 0.29,
+        "record_count": 450
+      },
+      {
+        "hour": 14,
+        "avg_soc_charge_rate": 0.28,
+        "record_count": 369
+      }
+    ],
+    "performance_report": [
+      {
+        "category": "normal",
+        "record_count": 1476
+      },
+      {
+        "category": "low_soc_watch",
+        "record_count": 118
+      }
+    ]
+  },
+  "sessions": {
+    "daily_charge_counts": [
+      {
+        "date": "2014-11-18",
+        "count": 2
+      },
+      {
+        "date": "2014-11-19",
+        "count": 2
+      },
+      {
+        "date": "2014-11-20",
+        "count": 1
+      },
+      {
+        "date": "2014-11-21",
+        "count": 2
+      },
+      {
+        "date": "2014-11-24",
+        "count": 1
+      },
+      {
+        "date": "2014-11-25",
+        "count": 1
+      },
+      {
+        "date": "2014-12-01",
+        "count": 1
+      },
+      {
+        "date": "2014-12-02",
+        "count": 1
+      },
+      {
+        "date": "2014-12-03",
+        "count": 1
+      },
+      {
+        "date": "2014-12-11",
+        "count": 1
+      },
+      {
+        "date": "2014-12-12",
+        "count": 2
+      },
+      {
+        "date": "2014-12-15",
+        "count": 1
+      },
+      {
+        "date": "2014-12-17",
+        "count": 2
+      },
+      {
+        "date": "2014-12-18",
+        "count": 4
+      },
+      {
+        "date": "2014-12-19",
+        "count": 1
+      },
+      {
+        "date": "2015-01-05",
+        "count": 1
+      },
+      {
+        "date": "2015-01-06",
+        "count": 1
+      },
+      {
+        "date": "2015-01-07",
+        "count": 1
+      },
+      {
+        "date": "2015-01-09",
+        "count": 1
+      },
+      {
+        "date": "2015-01-12",
+        "count": 1
+      },
+      {
+        "date": "2015-01-14",
+        "count": 1
+      },
+      {
+        "date": "2015-01-15",
+        "count": 4
+      },
+      {
+        "date": "2015-01-16",
+        "count": 4
+      },
+      {
+        "date": "2015-01-20",
+        "count": 3
+      },
+      {
+        "date": "2015-01-21",
+        "count": 4
+      },
+      {
+        "date": "2015-01-22",
+        "count": 2
+      },
+      {
+        "date": "2015-01-26",
+        "count": 1
+      },
+      {
+        "date": "2015-01-27",
+        "count": 3
+      },
+      {
+        "date": "2015-01-28",
+        "count": 3
+      },
+      {
+        "date": "2015-01-29",
+        "count": 6
+      },
+      {
+        "date": "2015-01-30",
+        "count": 3
+      },
+      {
+        "date": "2015-02-03",
+        "count": 3
+      },
+      {
+        "date": "2015-02-04",
+        "count": 1
+      },
+      {
+        "date": "2015-02-06",
+        "count": 3
+      },
+      {
+        "date": "2015-02-10",
+        "count": 2
+      },
+      {
+        "date": "2015-02-11",
+        "count": 3
+      },
+      {
+        "date": "2015-02-12",
+        "count": 7
+      },
+      {
+        "date": "2015-02-13",
+        "count": 3
+      },
+      {
+        "date": "2015-02-16",
+        "count": 5
+      },
+      {
+        "date": "2015-02-17",
+        "count": 3
+      },
+      {
+        "date": "2015-02-18",
+        "count": 3
+      },
+      {
+        "date": "2015-02-19",
+        "count": 7
+      },
+      {
+        "date": "2015-02-20",
+        "count": 2
+      },
+      {
+        "date": "2015-02-23",
+        "count": 2
+      },
+      {
+        "date": "2015-02-24",
+        "count": 5
+      },
+      {
+        "date": "2015-02-25",
+        "count": 2
+      },
+      {
+        "date": "2015-02-26",
+        "count": 2
+      },
+      {
+        "date": "2015-02-28",
+        "count": 1
+      },
+      {
+        "date": "2015-03-03",
+        "count": 4
+      },
+      {
+        "date": "2015-03-04",
+        "count": 4
+      },
+      {
+        "date": "2015-03-05",
+        "count": 3
+      },
+      {
+        "date": "2015-03-06",
+        "count": 5
+      },
+      {
+        "date": "2015-03-07",
+        "count": 2
+      },
+      {
+        "date": "2015-03-09",
+        "count": 6
+      },
+      {
+        "date": "2015-03-10",
+        "count": 6
+      },
+      {
+        "date": "2015-03-11",
+        "count": 6
+      },
+      {
+        "date": "2015-03-12",
+        "count": 7
+      },
+      {
+        "date": "2015-03-13",
+        "count": 10
+      },
+      {
+        "date": "2015-03-16",
+        "count": 7
+      },
+      {
+        "date": "2015-03-17",
+        "count": 9
+      },
+      {
+        "date": "2015-03-18",
+        "count": 5
+      },
+      {
+        "date": "2015-03-19",
+        "count": 14
+      },
+      {
+        "date": "2015-03-20",
+        "count": 8
+      },
+      {
+        "date": "2015-03-23",
+        "count": 9
+      },
+      {
+        "date": "2015-03-24",
+        "count": 8
+      },
+      {
+        "date": "2015-03-25",
+        "count": 7
+      },
+      {
+        "date": "2015-03-26",
+        "count": 12
+      },
+      {
+        "date": "2015-03-27",
+        "count": 10
+      },
+      {
+        "date": "2015-03-28",
+        "count": 2
+      },
+      {
+        "date": "2015-03-30",
+        "count": 11
+      },
+      {
+        "date": "2015-03-31",
+        "count": 9
+      },
+      {
+        "date": "2015-04-01",
+        "count": 13
+      },
+      {
+        "date": "2015-04-02",
+        "count": 12
+      },
+      {
+        "date": "2015-04-04",
+        "count": 2
+      },
+      {
+        "date": "2015-04-06",
+        "count": 11
+      },
+      {
+        "date": "2015-04-07",
+        "count": 10
+      },
+      {
+        "date": "2015-04-08",
+        "count": 12
+      },
+      {
+        "date": "2015-04-09",
+        "count": 11
+      },
+      {
+        "date": "2015-04-10",
+        "count": 7
+      },
+      {
+        "date": "2015-04-13",
+        "count": 9
+      },
+      {
+        "date": "2015-04-14",
+        "count": 5
+      },
+      {
+        "date": "2015-04-15",
+        "count": 11
+      },
+      {
+        "date": "2015-04-16",
+        "count": 10
+      },
+      {
+        "date": "2015-04-17",
+        "count": 10
+      },
+      {
+        "date": "2015-04-18",
+        "count": 1
+      },
+      {
+        "date": "2015-04-20",
+        "count": 12
+      },
+      {
+        "date": "2015-04-21",
+        "count": 11
+      },
+      {
+        "date": "2015-04-22",
+        "count": 13
+      },
+      {
+        "date": "2015-04-23",
+        "count": 12
+      },
+      {
+        "date": "2015-04-24",
+        "count": 14
+      },
+      {
+        "date": "2015-04-25",
+        "count": 2
+      },
+      {
+        "date": "2015-04-26",
+        "count": 2
+      },
+      {
+        "date": "2015-04-27",
+        "count": 13
+      },
+      {
+        "date": "2015-04-28",
+        "count": 16
+      },
+      {
+        "date": "2015-04-29",
+        "count": 15
+      },
+      {
+        "date": "2015-04-30",
+        "count": 13
+      },
+      {
+        "date": "2015-05-01",
+        "count": 9
+      },
+      {
+        "date": "2015-05-04",
+        "count": 16
+      },
+      {
+        "date": "2015-05-05",
+        "count": 14
+      },
+      {
+        "date": "2015-05-06",
+        "count": 17
+      },
+      {
+        "date": "2015-05-07",
+        "count": 18
+      },
+      {
+        "date": "2015-05-08",
+        "count": 24
+      },
+      {
+        "date": "2015-05-09",
+        "count": 3
+      },
+      {
+        "date": "2015-05-10",
+        "count": 1
+      },
+      {
+        "date": "2015-05-11",
+        "count": 18
+      },
+      {
+        "date": "2015-05-12",
+        "count": 13
+      },
+      {
+        "date": "2015-05-13",
+        "count": 22
+      },
+      {
+        "date": "2015-05-14",
+        "count": 20
+      },
+      {
+        "date": "2015-05-15",
+        "count": 18
+      },
+      {
+        "date": "2015-05-16",
+        "count": 3
+      },
+      {
+        "date": "2015-05-17",
+        "count": 4
+      },
+      {
+        "date": "2015-05-18",
+        "count": 19
+      },
+      {
+        "date": "2015-05-19",
+        "count": 18
+      },
+      {
+        "date": "2015-05-20",
+        "count": 18
+      },
+      {
+        "date": "2015-05-21",
+        "count": 17
+      },
+      {
+        "date": "2015-05-22",
+        "count": 11
+      },
+      {
+        "date": "2015-05-26",
+        "count": 16
+      },
+      {
+        "date": "2015-05-27",
+        "count": 16
+      },
+      {
+        "date": "2015-05-28",
+        "count": 18
+      },
+      {
+        "date": "2015-05-29",
+        "count": 19
+      },
+      {
+        "date": "2015-05-30",
+        "count": 2
+      },
+      {
+        "date": "2015-05-31",
+        "count": 1
+      },
+      {
+        "date": "2015-06-01",
+        "count": 17
+      },
+      {
+        "date": "2015-06-02",
+        "count": 16
+      },
+      {
+        "date": "2015-06-03",
+        "count": 16
+      },
+      {
+        "date": "2015-06-04",
+        "count": 22
+      },
+      {
+        "date": "2015-06-05",
+        "count": 15
+      },
+      {
+        "date": "2015-06-06",
+        "count": 2
+      },
+      {
+        "date": "2015-06-08",
+        "count": 20
+      },
+      {
+        "date": "2015-06-09",
+        "count": 18
+      },
+      {
+        "date": "2015-06-10",
+        "count": 22
+      },
+      {
+        "date": "2015-06-11",
+        "count": 19
+      },
+      {
+        "date": "2015-06-12",
+        "count": 16
+      },
+      {
+        "date": "2015-06-13",
+        "count": 1
+      },
+      {
+        "date": "2015-06-14",
+        "count": 1
+      },
+      {
+        "date": "2015-06-15",
+        "count": 21
+      },
+      {
+        "date": "2015-06-16",
+        "count": 20
+      },
+      {
+        "date": "2015-06-17",
+        "count": 21
+      },
+      {
+        "date": "2015-06-18",
+        "count": 22
+      },
+      {
+        "date": "2015-06-19",
+        "count": 18
+      },
+      {
+        "date": "2015-06-20",
+        "count": 2
+      },
+      {
+        "date": "2015-06-22",
+        "count": 25
+      },
+      {
+        "date": "2015-06-23",
+        "count": 18
+      },
+      {
+        "date": "2015-06-24",
+        "count": 24
+      },
+      {
+        "date": "2015-06-25",
+        "count": 16
+      },
+      {
+        "date": "2015-06-26",
+        "count": 19
+      },
+      {
+        "date": "2015-06-29",
+        "count": 13
+      },
+      {
+        "date": "2015-06-30",
+        "count": 13
+      },
+      {
+        "date": "2015-07-01",
+        "count": 18
+      },
+      {
+        "date": "2015-07-02",
+        "count": 12
+      },
+      {
+        "date": "2015-07-04",
+        "count": 2
+      },
+      {
+        "date": "2015-07-05",
+        "count": 3
+      },
+      {
+        "date": "2015-07-06",
+        "count": 21
+      },
+      {
+        "date": "2015-07-07",
+        "count": 23
+      },
+      {
+        "date": "2015-07-08",
+        "count": 23
+      },
+      {
+        "date": "2015-07-09",
+        "count": 19
+      },
+      {
+        "date": "2015-07-10",
+        "count": 24
+      },
+      {
+        "date": "2015-07-11",
+        "count": 1
+      },
+      {
+        "date": "2015-07-12",
+        "count": 1
+      },
+      {
+        "date": "2015-07-13",
+        "count": 30
+      },
+      {
+        "date": "2015-07-14",
+        "count": 25
+      },
+      {
+        "date": "2015-07-15",
+        "count": 25
+      },
+      {
+        "date": "2015-07-16",
+        "count": 28
+      },
+      {
+        "date": "2015-07-17",
+        "count": 18
+      },
+      {
+        "date": "2015-07-18",
+        "count": 1
+      },
+      {
+        "date": "2015-07-20",
+        "count": 25
+      },
+      {
+        "date": "2015-07-21",
+        "count": 31
+      },
+      {
+        "date": "2015-07-22",
+        "count": 29
+      },
+      {
+        "date": "2015-07-23",
+        "count": 37
+      },
+      {
+        "date": "2015-07-24",
+        "count": 32
+      },
+      {
+        "date": "2015-07-25",
+        "count": 4
+      },
+      {
+        "date": "2015-07-27",
+        "count": 29
+      },
+      {
+        "date": "2015-07-28",
+        "count": 25
+      },
+      {
+        "date": "2015-07-29",
+        "count": 30
+      },
+      {
+        "date": "2015-07-30",
+        "count": 28
+      },
+      {
+        "date": "2015-07-31",
+        "count": 25
+      },
+      {
+        "date": "2015-08-01",
+        "count": 4
+      },
+      {
+        "date": "2015-08-02",
+        "count": 2
+      },
+      {
+        "date": "2015-08-03",
+        "count": 34
+      },
+      {
+        "date": "2015-08-04",
+        "count": 36
+      },
+      {
+        "date": "2015-08-05",
+        "count": 33
+      },
+      {
+        "date": "2015-08-06",
+        "count": 32
+      },
+      {
+        "date": "2015-08-07",
+        "count": 28
+      },
+      {
+        "date": "2015-08-08",
+        "count": 2
+      },
+      {
+        "date": "2015-08-09",
+        "count": 1
+      },
+      {
+        "date": "2015-08-10",
+        "count": 27
+      },
+      {
+        "date": "2015-08-11",
+        "count": 25
+      },
+      {
+        "date": "2015-08-12",
+        "count": 32
+      },
+      {
+        "date": "2015-08-13",
+        "count": 35
+      },
+      {
+        "date": "2015-08-14",
+        "count": 33
+      },
+      {
+        "date": "2015-08-15",
+        "count": 4
+      },
+      {
+        "date": "2015-08-17",
+        "count": 36
+      },
+      {
+        "date": "2015-08-18",
+        "count": 34
+      },
+      {
+        "date": "2015-08-19",
+        "count": 38
+      },
+      {
+        "date": "2015-08-20",
+        "count": 30
+      },
+      {
+        "date": "2015-08-21",
+        "count": 27
+      },
+      {
+        "date": "2015-08-22",
+        "count": 1
+      },
+      {
+        "date": "2015-08-23",
+        "count": 1
+      },
+      {
+        "date": "2015-08-24",
+        "count": 31
+      },
+      {
+        "date": "2015-08-25",
+        "count": 28
+      },
+      {
+        "date": "2015-08-26",
+        "count": 30
+      },
+      {
+        "date": "2015-08-27",
+        "count": 33
+      },
+      {
+        "date": "2015-08-28",
+        "count": 25
+      },
+      {
+        "date": "2015-08-29",
+        "count": 1
+      },
+      {
+        "date": "2015-08-30",
+        "count": 1
+      },
+      {
+        "date": "2015-08-31",
+        "count": 28
+      },
+      {
+        "date": "2015-09-01",
+        "count": 29
+      },
+      {
+        "date": "2015-09-02",
+        "count": 40
+      },
+      {
+        "date": "2015-09-03",
+        "count": 34
+      },
+      {
+        "date": "2015-09-04",
+        "count": 25
+      },
+      {
+        "date": "2015-09-05",
+        "count": 2
+      },
+      {
+        "date": "2015-09-07",
+        "count": 1
+      },
+      {
+        "date": "2015-09-08",
+        "count": 30
+      },
+      {
+        "date": "2015-09-09",
+        "count": 30
+      },
+      {
+        "date": "2015-09-10",
+        "count": 39
+      },
+      {
+        "date": "2015-09-11",
+        "count": 35
+      },
+      {
+        "date": "2015-09-12",
+        "count": 4
+      },
+      {
+        "date": "2015-09-14",
+        "count": 32
+      },
+      {
+        "date": "2015-09-15",
+        "count": 32
+      },
+      {
+        "date": "2015-09-16",
+        "count": 33
+      },
+      {
+        "date": "2015-09-17",
+        "count": 35
+      },
+      {
+        "date": "2015-09-18",
+        "count": 26
+      },
+      {
+        "date": "2015-09-19",
+        "count": 3
+      },
+      {
+        "date": "2015-09-20",
+        "count": 1
+      },
+      {
+        "date": "2015-09-21",
+        "count": 35
+      },
+      {
+        "date": "2015-09-22",
+        "count": 37
+      },
+      {
+        "date": "2015-09-23",
+        "count": 47
+      },
+      {
+        "date": "2015-09-24",
+        "count": 38
+      },
+      {
+        "date": "2015-09-25",
+        "count": 43
+      },
+      {
+        "date": "2015-09-26",
+        "count": 6
+      },
+      {
+        "date": "2015-09-27",
+        "count": 4
+      },
+      {
+        "date": "2015-09-28",
+        "count": 47
+      },
+      {
+        "date": "2015-09-29",
+        "count": 32
+      },
+      {
+        "date": "2015-09-30",
+        "count": 40
+      },
+      {
+        "date": "2015-10-01",
+        "count": 55
+      },
+      {
+        "date": "2015-10-02",
+        "count": 35
+      },
+      {
+        "date": "2015-10-03",
+        "count": 4
+      },
+      {
+        "date": "2015-10-04",
+        "count": 1
+      }
+    ],
+    "weekly_charge_counts": [
+      {
+        "week": "2014-W47",
+        "count": 7
+      },
+      {
+        "week": "2014-W48",
+        "count": 2
+      },
+      {
+        "week": "2014-W49",
+        "count": 3
+      },
+      {
+        "week": "2014-W50",
+        "count": 3
+      },
+      {
+        "week": "2014-W51",
+        "count": 8
+      },
+      {
+        "week": "2015-W02",
+        "count": 4
+      },
+      {
+        "week": "2015-W03",
+        "count": 10
+      },
+      {
+        "week": "2015-W04",
+        "count": 9
+      },
+      {
+        "week": "2015-W05",
+        "count": 16
+      },
+      {
+        "week": "2015-W06",
+        "count": 7
+      },
+      {
+        "week": "2015-W07",
+        "count": 15
+      },
+      {
+        "week": "2015-W08",
+        "count": 20
+      },
+      {
+        "week": "2015-W09",
+        "count": 12
+      },
+      {
+        "week": "2015-W10",
+        "count": 18
+      },
+      {
+        "week": "2015-W11",
+        "count": 35
+      },
+      {
+        "week": "2015-W12",
+        "count": 43
+      },
+      {
+        "week": "2015-W13",
+        "count": 48
+      },
+      {
+        "week": "2015-W14",
+        "count": 47
+      },
+      {
+        "week": "2015-W15",
+        "count": 51
+      },
+      {
+        "week": "2015-W16",
+        "count": 46
+      },
+      {
+        "week": "2015-W17",
+        "count": 66
+      },
+      {
+        "week": "2015-W18",
+        "count": 66
+      },
+      {
+        "week": "2015-W19",
+        "count": 93
+      },
+      {
+        "week": "2015-W20",
+        "count": 98
+      },
+      {
+        "week": "2015-W21",
+        "count": 83
+      },
+      {
+        "week": "2015-W22",
+        "count": 72
+      },
+      {
+        "week": "2015-W23",
+        "count": 88
+      },
+      {
+        "week": "2015-W24",
+        "count": 97
+      },
+      {
+        "week": "2015-W25",
+        "count": 104
+      },
+      {
+        "week": "2015-W26",
+        "count": 102
+      },
+      {
+        "week": "2015-W27",
+        "count": 61
+      },
+      {
+        "week": "2015-W28",
+        "count": 112
+      },
+      {
+        "week": "2015-W29",
+        "count": 127
+      },
+      {
+        "week": "2015-W30",
+        "count": 158
+      },
+      {
+        "week": "2015-W31",
+        "count": 143
+      },
+      {
+        "week": "2015-W32",
+        "count": 166
+      },
+      {
+        "week": "2015-W33",
+        "count": 156
+      },
+      {
+        "week": "2015-W34",
+        "count": 167
+      },
+      {
+        "week": "2015-W35",
+        "count": 149
+      },
+      {
+        "week": "2015-W36",
+        "count": 158
+      },
+      {
+        "week": "2015-W37",
+        "count": 139
+      },
+      {
+        "week": "2015-W38",
+        "count": 162
+      },
+      {
+        "week": "2015-W39",
+        "count": 210
+      },
+      {
+        "week": "2015-W40",
+        "count": 214
+      }
+    ],
+    "monthly_charge_counts": [
+      {
+        "month": "2014-11",
+        "count": 9
+      },
+      {
+        "month": "2014-12",
+        "count": 14
+      },
+      {
+        "month": "2015-01",
+        "count": 39
+      },
+      {
+        "month": "2015-02",
+        "count": 54
+      },
+      {
+        "month": "2015-03",
+        "count": 164
+      },
+      {
+        "month": "2015-04",
+        "count": 247
+      },
+      {
+        "month": "2015-05",
+        "count": 355
+      },
+      {
+        "month": "2015-06",
+        "count": 417
+      },
+      {
+        "month": "2015-07",
+        "count": 569
+      },
+      {
+        "month": "2015-08",
+        "count": 672
+      },
+      {
+        "month": "2015-09",
+        "count": 760
+      },
+      {
+        "month": "2015-10",
+        "count": 95
+      }
+    ],
+    "weekday_charge_counts": [
+      {
+        "weekday": "Mon",
+        "count": 616
+      },
+      {
+        "weekday": "Tue",
+        "count": 635
+      },
+      {
+        "weekday": "Wed",
+        "count": 713
+      },
+      {
+        "weekday": "Thu",
+        "count": 735
+      },
+      {
+        "weekday": "Fri",
+        "count": 610
+      },
+      {
+        "weekday": "Sat",
+        "count": 62
+      },
+      {
+        "weekday": "Sun",
+        "count": 24
+      }
+    ],
+    "platform_counts": [
+      {
+        "platform": "android",
+        "count": 1155
+      },
+      {
+        "platform": "ios",
+        "count": 2234
+      },
+      {
+        "platform": "web",
+        "count": 6
+      }
+    ],
+    "charge_time_distribution": [
+      {
+        "range": "0-0.5h",
+        "count": 108,
+        "ratio": 3.18
+      },
+      {
+        "range": "0.5-1h",
+        "count": 111,
+        "ratio": 3.27
+      },
+      {
+        "range": "1-2h",
+        "count": 497,
+        "ratio": 14.64
+      },
+      {
+        "range": "2-4h",
+        "count": 2300,
+        "ratio": 67.75
+      },
+      {
+        "range": "4-8h",
+        "count": 362,
+        "ratio": 10.66
+      },
+      {
+        "range": "8h+",
+        "count": 17,
+        "ratio": 0.5
+      }
+    ],
+    "average_charge_speed": [
+      {
+        "start_hour": "00",
+        "avg_charge_speed": 6.49,
+        "record_count": 3
+      },
+      {
+        "start_hour": "01",
+        "avg_charge_speed": 6.42,
+        "record_count": 3
+      },
+      {
+        "start_hour": "03",
+        "avg_charge_speed": 6.44,
+        "record_count": 2
+      },
+      {
+        "start_hour": "04",
+        "avg_charge_speed": 6.53,
+        "record_count": 4
+      },
+      {
+        "start_hour": "05",
+        "avg_charge_speed": 6.38,
+        "record_count": 2
+      },
+      {
+        "start_hour": "06",
+        "avg_charge_speed": 6.0,
+        "record_count": 1
+      },
+      {
+        "start_hour": "07",
+        "avg_charge_speed": 5.77,
+        "record_count": 1
+      },
+      {
+        "start_hour": "08",
+        "avg_charge_speed": 2.56,
+        "record_count": 53
+      },
+      {
+        "start_hour": "09",
+        "avg_charge_speed": 2.51,
+        "record_count": 158
+      },
+      {
+        "start_hour": "10",
+        "avg_charge_speed": 2.29,
+        "record_count": 295
+      },
+      {
+        "start_hour": "11",
+        "avg_charge_speed": 1.99,
+        "record_count": 504
+      },
+      {
+        "start_hour": "12",
+        "avg_charge_speed": 2.2,
+        "record_count": 475
+      },
+      {
+        "start_hour": "13",
+        "avg_charge_speed": 2.29,
+        "record_count": 291
+      },
+      {
+        "start_hour": "14",
+        "avg_charge_speed": 2.34,
+        "record_count": 139
+      },
+      {
+        "start_hour": "15",
+        "avg_charge_speed": 1.99,
+        "record_count": 192
+      },
+      {
+        "start_hour": "16",
+        "avg_charge_speed": 2.03,
+        "record_count": 404
+      },
+      {
+        "start_hour": "17",
+        "avg_charge_speed": 2.06,
+        "record_count": 437
+      },
+      {
+        "start_hour": "18",
+        "avg_charge_speed": 2.27,
+        "record_count": 233
+      },
+      {
+        "start_hour": "19",
+        "avg_charge_speed": 2.58,
+        "record_count": 119
+      },
+      {
+        "start_hour": "20",
+        "avg_charge_speed": 3.28,
+        "record_count": 56
+      },
+      {
+        "start_hour": "21",
+        "avg_charge_speed": 3.37,
+        "record_count": 14
+      },
+      {
+        "start_hour": "22",
+        "avg_charge_speed": 4.11,
+        "record_count": 7
+      },
+      {
+        "start_hour": "23",
+        "avg_charge_speed": 4.87,
+        "record_count": 2
+      }
+    ],
+    "performance_report": [
+      {
+        "category": "normal",
+        "record_count": 1476
+      },
+      {
+        "category": "low_soc_watch",
+        "record_count": 118
+      }
+    ]
+  },
+  "model": {
+    "target": "chargeTimeHrs",
+    "algorithm": "KNNRegressor(k=7, standard library implementation)",
+    "features": [
+      "kwhTotal",
+      "charging_fees",
+      "startTime",
+      "endTime",
+      "weekday",
+      "platform",
+      "managerVehicle",
+      "facilityType"
+    ],
+    "metrics": {
+      "mae": 0.511,
+      "mse": 0.565,
+      "r2": 0.573
+    },
+    "sample_input": {
+      "kwhTotal": 8.5,
+      "charging_fees": 0.8,
+      "startTime": 15,
+      "endTime": 17,
+      "weekday": "Tue",
+      "platform": "android",
+      "managerVehicle": 0,
+      "facilityType": 3
+    },
+    "sample_prediction": 4.47,
+    "weekday_options": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "platform_options": [
+      "android",
+      "ios",
+      "web"
+    ]
+  }
+}

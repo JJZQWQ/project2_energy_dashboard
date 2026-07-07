@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Datart - BI 商业智能数据可视化</title>
+    <link rel="stylesheet" href="/datart.css" />
+  </head>
+  <body>
+    <div id="toast" class="toast" hidden></div>
+
+    <div id="datartApp" class="datart-shell">
+      <aside class="icon-rail" aria-label="Datart 模块">
+        <div class="datart-logo">D</div>
+        <button class="rail-icon active" title="可视化">▦</button>
+        <button class="rail-icon" title="数据源">◎</button>
+        <button class="rail-icon" title="视图">▤</button>
+        <button class="rail-icon" title="定时任务">◷</button>
+        <button class="rail-icon" title="成员">♙</button>
+        <button class="rail-icon" title="权限">◇</button>
+        <button class="rail-icon" title="设置">⚙</button>
+        <div class="rail-spacer"></div>
+        <button class="rail-icon" title="导入">⇩</button>
+        <button class="rail-icon" title="组织">⬡</button>
+        <button class="rail-icon" title="用户">●</button>
+      </aside>
+
+      <aside class="resource-panel">
+        <div class="resource-tabs">
+          <button class="tab active">目录</button>
+          <button class="tab">演示</button>
+        </div>
+        <div class="resource-title">
+          <span>仪表板 & 数据图表</span>
+          <div class="resource-actions">
+            <button title="搜索">⌕</button>
+            <button title="新建">＋</button>
+            <button title="更多">⋯</button>
+          </div>
+        </div>
+        <div class="tree" aria-label="资源目录">
+          <div class="tree-folder">▾ 📁 t_enger</div>
+          <button class="tree-item" data-resource="engerDashboard">▣ engerDashboard</button>
+          <button class="tree-item" data-resource="enger1">▣ enger1 平均组电压与充电电流</button>
+          <button class="tree-item" data-resource="enger2">▣ enger2 温度趋势</button>
+          <button class="tree-item" data-resource="enger3">▣ enger3 充电时间分布</button>
+          <button class="tree-item" data-resource="enger4">▣ enger4 SOC 分段温度</button>
+          <button class="tree-item" data-resource="enger5">▣ enger5 每日充电次数</button>
+          <button class="tree-item" data-resource="enger6">▣ enger6 平均充电速率</button>
+          <button class="tree-item" data-resource="enger7">▣ enger7 平台使用频率</button>
+          <button class="tree-item muted" data-resource="ed">▢ ed[未发布]</button>
+        </div>
+      </aside>
+
+      <main class="datart-main">
+        <div class="tab-strip" id="tabStrip"></div>
+        <header class="workspace-header">
+          <div>
+            <h1 id="resourceTitle">engerDashboard</h1>
+            <p id="resourceSubtitle">BI 商业智能数据可视化</p>
+          </div>
+          <div class="workspace-actions">
+            <button id="publishBtn">发布</button>
+            <button id="editBtn">编辑</button>
+            <button id="playBtn">播放</button>
+            <button id="shareBtn" title="分享">⋯</button>
+          </div>
+        </header>
+
+        <section id="dashboardCanvas" class="dashboard-canvas"></section>
+      </main>
+    </div>
+
+    <div id="shareView" class="share-view" hidden>
+      <button class="share-more" id="shareMore" title="更多">⋯</button>
+      <section id="shareCanvas" class="share-canvas"></section>
+    </div>
+
+    <div id="shareModal" class="modal-mask" hidden>
+      <section class="share-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+        <header>
+          <h2 id="shareTitle">分享链接列表</h2>
+          <button id="addLinkBtn">添加链接</button>
+        </header>
+        <div class="share-table">
+          <div class="share-head">
+            <span>短链接</span>
+            <span>类型</span>
+            <span>过期时间</span>
+            <span>操作</span>
+          </div>
+          <div id="shareRows"></div>
+        </div>
+        <footer>
+          <button id="cancelShare">取消</button>
+          <button id="okShare" class="primary">确定</button>
+        </footer>
+      </section>
+    </div>
+
+    <script src="/datart.js"></script>
+  </body>
+</html>
