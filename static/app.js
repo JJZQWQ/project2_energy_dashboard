@@ -599,7 +599,7 @@ function renderPerformance() {
 }
 
 function modelSample() {
-  return dashboard.model?.sample_input || {
+  return dashboard?.model?.sample_input || {
     kwhTotal: 8.5,
     charging_fees: 0,
     startTime: 15,
@@ -612,18 +612,24 @@ function modelSample() {
 }
 
 function weekdayFields(weekday = "Tue") {
-  const labels = [
+  const options = [
     ["Mon", "星期一"],
-    ["Tues", "星期二"],
+    ["Tue", "星期二"],
     ["Wed", "星期三"],
-    ["Thurs", "星期四"],
+    ["Thu", "星期四"],
     ["Fri", "星期五"],
     ["Sat", "星期六"],
     ["Sun", "星期日"],
   ];
-  return labels
-    .map(([name, label]) => `<div class="field"><label>${label}：</label><input name="${name}" value="${weekday === name || (weekday === "Tue" && name === "Tues") || (weekday === "Thu" && name === "Thurs") ? 1 : 0}" /></div>`)
-    .join("");
+  const selected = weekday === "Tues" ? "Tue" : weekday === "Thurs" ? "Thu" : weekday;
+  return html`
+    <div class="field">
+      <label>星期：</label>
+      <select name="weekday">
+        ${options.map(([value, label]) => `<option value="${value}" ${selected === value ? "selected" : ""}>${label}（${value}）</option>`).join("")}
+      </select>
+    </div>
+  `;
 }
 
 function sessionPredictionFields(options = {}) {
@@ -636,14 +642,13 @@ function sessionPredictionFields(options = {}) {
     ${options.includeChargeTime ? `<div class="field"><label>充电时长（小时）：</label><input name="chargeTimeHrs" value="${options.chargeTimeHrs ?? 15}" /></div>` : ""}
     <div class="field"><label>开始小时（0-23）：</label><input name="startTime" value="${options.startTime ?? s.startTime}" /></div>
     <div class="field"><label>结束小时（0-23）：</label><input name="endTime" value="${options.endTime ?? s.endTime}" /></div>
-    <div class="field"><label>星期：</label><input name="weekday" value="${weekday}" /></div>
+    ${weekdayFields(weekday)}
     ${options.includeUserId ? `<div class="field"><label>用户编号：</label><input name="userId" value="${options.userId ?? 0}" /></div>` : ""}
     <div class="field"><label>充电站编号：</label><input name="stationId" value="${options.stationId ?? s.stationId ?? 549414}" /></div>
     <div class="field"><label>位置编号：</label><input name="locationId" value="${options.locationId ?? s.locationId ?? 503205}" /></div>
     <div class="field"><label>是否为管理车辆：</label><input name="managerVehicle" value="${options.managerVehicle ?? s.managerVehicle ?? 0}" /></div>
     ${options.includePlatform !== false ? `<div class="field"><label>使用平台：</label><input name="platform" value="${options.platform ?? s.platform}" /></div>` : ""}
     <div class="field"><label>设备类型：</label><input name="facilityType" value="${options.facilityType ?? s.facilityType}" /></div>
-    ${weekdayFields(weekday)}
   `;
 }
 
@@ -663,13 +668,6 @@ function remainingSocFields() {
 
 function normalizeForm(form) {
   const payload = Object.fromEntries(new FormData(form).entries());
-  if (payload.Mon === "1") payload.weekday = "Mon";
-  if (payload.Tues === "1") payload.weekday = "Tue";
-  if (payload.Wed === "1") payload.weekday = "Wed";
-  if (payload.Thurs === "1") payload.weekday = "Thu";
-  if (payload.Fri === "1") payload.weekday = "Fri";
-  if (payload.Sat === "1") payload.weekday = "Sat";
-  if (payload.Sun === "1") payload.weekday = "Sun";
   const start = Number(payload.startTime);
   const end = Number(payload.endTime);
   if (Number.isFinite(start) && Number.isFinite(end)) {
@@ -690,6 +688,14 @@ function renderPredictionDetails(result) {
   if (result.drivers) {
     parts.push(`<div class="prediction-detail">${Object.entries(result.drivers)
       .map(([key, value]) => `${key}: ${fmt(value, 3)}`)
+      .join("　")}</div>`);
+  }
+  if (result.model_reference !== undefined) {
+    parts.push(`<div class="prediction-detail">LightGBM参考值：${fmt(result.model_reference, 3)}</div>`);
+  }
+  if (Array.isArray(result.range_warnings) && result.range_warnings.length) {
+    parts.push(`<div class="prediction-detail">超出训练范围：${result.range_warnings
+      .map((row) => row.min !== undefined ? `${row.feature}=${fmt(row.value, 3)}（${fmt(row.min, 3)}-${fmt(row.max, 3)}）` : `${row.feature}=${row.value}`)
       .join("　")}</div>`);
   }
   return parts.join("");
@@ -742,7 +748,7 @@ function renderPredictionPage(kind) {
       title: "预测充电平台的选用",
       target: "platform",
       label: "预测充电平台：",
-      fields: () => sessionPredictionFields({ includeChargeTime: true, includeUserId: true, includePlatform: false, kwhTotal: 10.5, chargingFees: 0, chargeTimeHrs: 15, weekday: "Mon", stationId: 1, locationId: 1, facilityType: 3 }),
+      fields: () => sessionPredictionFields({ includeChargeTime: true, includeUserId: true, includePlatform: false, kwhTotal: 10.5, chargingFees: 0, chargeTimeHrs: 15, weekday: "Mon", userId: 50000000, stationId: 549414, locationId: 503205, facilityType: 3 }),
       formatter: (v) => String(v),
     },
   }[kind];

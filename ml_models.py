@@ -64,6 +64,30 @@ def _build_frame(bundle: dict[str, Any], payload: dict[str, Any]) -> pd.DataFram
     return pd.DataFrame([row], columns=features)
 
 
+def _range_warnings(bundle: dict[str, Any], payload: dict[str, Any]) -> list[dict[str, Any]]:
+    warnings: list[dict[str, Any]] = []
+    ranges: dict[str, Any] = bundle.get("feature_ranges", {})
+    defaults: dict[str, Any] = bundle.get("defaults", {})
+
+    for feature, spec in ranges.items():
+        value = payload.get(feature, defaults.get(feature))
+        if value in (None, ""):
+            continue
+        if spec.get("type") == "categorical":
+            allowed = {str(item) for item in spec.get("values", [])}
+            if str(value) not in allowed:
+                warnings.append({"feature": feature, "value": value, "allowed": sorted(allowed)})
+            continue
+        numeric = _number(value, float("nan"))
+        if pd.isna(numeric):
+            continue
+        min_value = float(spec["min"])
+        max_value = float(spec["max"])
+        if numeric < min_value or numeric > max_value:
+            warnings.append({"feature": feature, "value": numeric, "min": min_value, "max": max_value})
+    return warnings
+
+
 def get_model_summary(target: str = "charge_time") -> dict[str, Any]:
     bundle = _load_bundle(target)
     return {
@@ -73,6 +97,7 @@ def get_model_summary(target: str = "charge_time") -> dict[str, Any]:
         "metrics": bundle["metrics"],
         "sample_input": bundle["sample_input"],
         "sample_prediction": bundle["sample_prediction"],
+        "feature_ranges": bundle.get("feature_ranges", {}),
         "weekday_options": bundle.get("weekday_options", ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]),
         "platform_options": bundle.get("platform_options", ["android", "ios", "web"]),
     }
@@ -81,6 +106,7 @@ def get_model_summary(target: str = "charge_time") -> dict[str, Any]:
 def predict_with_model(target: str, payload: dict[str, Any]) -> dict[str, Any]:
     bundle = _load_bundle(target)
     frame = _build_frame(bundle, payload)
+    range_warnings = _range_warnings(bundle, payload)
     model = bundle["model"]
     prediction = model.predict(frame)[0]
 
@@ -94,6 +120,8 @@ def predict_with_model(target: str, payload: dict[str, Any]) -> dict[str, Any]:
             "input": payload,
             "method": bundle["algorithm"],
             "metrics": bundle["metrics"],
+            "out_of_distribution": bool(range_warnings),
+            "range_warnings": range_warnings,
         }
         if hasattr(model, "predict_proba"):
             probabilities = model.predict_proba(frame)[0]
@@ -117,4 +145,6 @@ def predict_with_model(target: str, payload: dict[str, Any]) -> dict[str, Any]:
         "input": payload,
         "method": bundle["algorithm"],
         "metrics": bundle["metrics"],
+        "out_of_distribution": bool(range_warnings),
+        "range_warnings": range_warnings,
     }

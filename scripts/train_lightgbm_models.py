@@ -94,7 +94,8 @@ def clean_session_data() -> pd.DataFrame:
     df["platform"] = df["platform"].astype(str).str.strip().str.lower()
     df = df.dropna(subset=["kwhTotal", "startTime", "endTime", "chargeTimeHrs"])
     df = df[df["chargeTimeHrs"] > 0]
-    df["duration_gap"] = (df["endTime"] - df["startTime"]).clip(lower=0)
+    duration_gap = df["endTime"] - df["startTime"]
+    df["duration_gap"] = duration_gap.where(duration_gap >= 0, duration_gap + 24).clip(lower=0)
     df["is_weekend"] = df["weekday"].isin(["Sat", "Sun"]).astype(int)
     return df.reset_index(drop=True)
 
@@ -157,6 +158,24 @@ def build_features(
     return result, defaults, categorical_maps
 
 
+def build_feature_ranges(df: pd.DataFrame, features: list[str], categorical: list[str]) -> dict[str, Any]:
+    ranges: dict[str, Any] = {}
+    for feature in features:
+        if feature in categorical:
+            values = sorted(str(item) for item in df[feature].dropna().astype(str).unique() if str(item))
+            ranges[feature] = {"type": "categorical", "values": values}
+            continue
+        values = pd.to_numeric(df[feature], errors="coerce").dropna()
+        if values.empty:
+            continue
+        ranges[feature] = {
+            "type": "numeric",
+            "min": round(float(values.min()), 6),
+            "max": round(float(values.max()), 6),
+        }
+    return ranges
+
+
 def save_bundle(name: str, bundle: dict[str, Any]) -> None:
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     path = MODELS_DIR / f"{name}_lightgbm.pkl"
@@ -217,6 +236,7 @@ def train_regressor(
             "model": model,
             "features": features,
             "categorical_maps": mappings,
+            "feature_ranges": build_feature_ranges(df, features, categorical),
             "defaults": defaults,
             "metrics": metrics,
             "sample_input": sample_input,
@@ -274,6 +294,7 @@ def train_classifier(
             "model": model,
             "features": features,
             "categorical_maps": mappings,
+            "feature_ranges": build_feature_ranges(df, features, categorical),
             "defaults": defaults,
             "metrics": metrics,
             "sample_input": sample_input,

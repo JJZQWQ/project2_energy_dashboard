@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 import json
 import os
 import pickle
@@ -21,6 +23,9 @@ class ResultStoreError(RuntimeError):
     pass
 
 
+_ACTIVE_MYSQL_CONN: ContextVar[Any | None] = ContextVar("active_mysql_conn", default=None)
+
+
 def _load_json() -> dict[str, Any]:
     with DATA_FILE.open("r", encoding="utf-8") as f:
         return json.load(f)
@@ -30,7 +35,15 @@ def _data_source() -> str:
     return os.environ.get("ENERGY_DATA_SOURCE", "mysql").strip().lower()
 
 
+def _env_int(name: str, default: int) -> int:
+    try:
+        return int(float(os.environ.get(name, str(default))))
+    except (TypeError, ValueError):
+        return default
+
+
 def _mysql_config() -> dict[str, Any]:
+    timeout = _env_int("ENERGY_DB_TIMEOUT", 3)
     return {
         "host": os.environ.get("ENERGY_DB_HOST", "192.168.26.130"),
         "port": int(os.environ.get("ENERGY_DB_PORT", "3306")),
@@ -39,6 +52,9 @@ def _mysql_config() -> dict[str, Any]:
         "database": os.environ.get("ENERGY_DB_NAME", "energy_project2"),
         "charset": "utf8mb4",
         "cursorclass": _dict_cursor_class(),
+        "connect_timeout": _env_int("ENERGY_DB_CONNECT_TIMEOUT", timeout),
+        "read_timeout": _env_int("ENERGY_DB_READ_TIMEOUT", timeout),
+        "write_timeout": _env_int("ENERGY_DB_WRITE_TIMEOUT", timeout),
     }
 
 
@@ -50,17 +66,58 @@ def _dict_cursor_class():
     return pymysql.cursors.DictCursor
 
 
+def _mysql_error(exc: Exception) -> ResultStoreError:
+    cfg = _mysql_config_without_cursor()
+    return ResultStoreError(
+        "Unable to read MySQL result tables. Please confirm Hadoop/MapReduce "
+        "results have been written to MySQL and check the connection: "
+        f"{cfg['user']}@{cfg['host']}:{cfg['port']}/{cfg['database']}. "
+        "You can override it with ENERGY_DB_HOST, ENERGY_DB_USER, "
+        "ENERGY_DB_PASSWORD and ENERGY_DB_TIMEOUT. "
+        f"Original error: {type(exc).__name__}: {exc}"
+    )
+
+
+@contextmanager
+def _mysql_connection():
+    existing = _ACTIVE_MYSQL_CONN.get()
+    if existing is not None:
+        yield existing
+        return
+
+    try:
+        import pymysql
+
+        with pymysql.connect(**_mysql_config()) as conn:
+            token = _ACTIVE_MYSQL_CONN.set(conn)
+            try:
+                yield conn
+            finally:
+                _ACTIVE_MYSQL_CONN.reset(token)
+    except ResultStoreError:
+        raise
+    except Exception as exc:
+        raise _mysql_error(exc) from exc
+
+
 def _query_mysql(sql: str) -> list[dict[str, Any]]:
     try:
         import pymysql
-        config = _mysql_config()
-        with pymysql.connect(**config) as conn:
+
+        conn = _ACTIVE_MYSQL_CONN.get()
+        if conn is not None:
+            with conn.cursor() as cursor:
+                cursor.execute(sql)
+                return list(cursor.fetchall())
+
+        with pymysql.connect(**_mysql_config()) as conn:
             with conn.cursor() as cursor:
                 cursor.execute(sql)
                 return list(cursor.fetchall())
     except ResultStoreError:
         raise
     except Exception as exc:
+        raise _mysql_error(exc) from exc
         cfg = _mysql_config_without_cursor()
         raise ResultStoreError(
             "无法读取 MySQL 结果表。请确认 Hadoop 结果已导入 MySQL，并确认连接配置："
@@ -101,6 +158,11 @@ def load_custom_dashboard() -> dict[str, Any]:
 
 
 def _load_mysql_dashboard() -> dict[str, Any]:
+    with _mysql_connection():
+        return _load_mysql_dashboard_from_active_connection()
+
+
+def _load_mysql_dashboard_from_active_connection() -> dict[str, Any]:
     voltage_current = _query_mysql(
         "SELECT record_hour, AVG(avg_pack_voltage) AS avg_pack_voltage, "
         "AVG(avg_charge_current) AS avg_charge_current "
@@ -635,11 +697,51 @@ def _load_battery_soc_model():
     y = model_df["soc"]
     model = RandomForestRegressor(n_estimators=120, random_state=0, min_samples_leaf=2)
     model.fit(X, y)
-    bundle = {"model": model, "features": _battery_soc_feature_names(), "training_file": str(BATTERY_DATA_FILE)}
+    bundle = {
+        "model": model,
+        "features": _battery_soc_feature_names(),
+        "feature_ranges": _battery_soc_feature_ranges(model_df),
+        "training_file": str(BATTERY_DATA_FILE),
+    }
     BATTERY_MODEL_FILE.parent.mkdir(parents=True, exist_ok=True)
     with BATTERY_MODEL_FILE.open("wb") as f:
         pickle.dump(bundle, f)
     return bundle
+
+
+def _battery_soc_feature_ranges(model_df) -> dict[str, Any]:
+    ranges: dict[str, Any] = {}
+    for feature in _battery_soc_feature_names()[1:]:
+        values = model_df[feature].dropna()
+        ranges[feature] = {
+            "type": "numeric",
+            "min": round(float(values.min()), 6),
+            "max": round(float(values.max()), 6),
+        }
+    return ranges
+
+
+def _battery_soc_range_warnings(row: dict[str, Any], bundle: dict[str, Any]) -> list[dict[str, Any]]:
+    ranges = bundle.get("feature_ranges")
+    if not ranges:
+        ranges = {
+            "pack_voltage (V)": {"type": "numeric", "min": 323.5, "max": 358.8},
+            "charge_current (A)": {"type": "numeric", "min": -73.8, "max": -22.5},
+            "max_cell_voltage (V)": {"type": "numeric", "min": 3.603, "max": 3.993},
+            "min_cell_voltage (V)": {"type": "numeric", "min": 3.584, "max": 3.964},
+            "max_temperature (℃)": {"type": "numeric", "min": 32, "max": 37},
+            "min_temperature (℃)": {"type": "numeric", "min": 31, "max": 35},
+            "available_energy (kw)": {"type": "numeric", "min": 6.96, "max": 34.19},
+            "available_capacity (Ah)": {"type": "numeric", "min": 20.94, "max": 102.78},
+        }
+    warnings: list[dict[str, Any]] = []
+    for feature, spec in ranges.items():
+        value = _number(row.get(feature), 0)
+        min_value = float(spec["min"])
+        max_value = float(spec["max"])
+        if value < min_value or value > max_value:
+            warnings.append({"feature": feature, "value": value, "min": min_value, "max": max_value})
+    return warnings
 
 
 def _predict_remaining_soc(payload: dict[str, Any]) -> dict[str, Any]:
@@ -659,6 +761,7 @@ def _predict_remaining_soc(payload: dict[str, Any]) -> dict[str, Any]:
     }
     frame = pd.DataFrame([row], columns=bundle["features"])
     prediction = float(bundle["model"].predict(frame)[0])
+    range_warnings = _battery_soc_range_warnings(row, bundle)
     return {
         "target": "remainingSoc",
         "label": "预测剩余电量",
@@ -666,6 +769,8 @@ def _predict_remaining_soc(payload: dict[str, Any]) -> dict[str, Any]:
         "unit": "%",
         "input": payload,
         "method": "RandomForestRegressor trained from dsv13r2.csv, matching handbook section 4.9",
+        "out_of_distribution": bool(range_warnings),
+        "range_warnings": range_warnings,
         "drivers": {
             "pack_voltage": row["pack_voltage (V)"],
             "charge_current": row["charge_current (A)"],
@@ -673,6 +778,31 @@ def _predict_remaining_soc(payload: dict[str, Any]) -> dict[str, Any]:
             "temperature_delta": round(row["max_temperature (℃)"] - row["min_temperature (℃)"], 3),
             "available_energy": row["available_energy (kw)"],
             "available_capacity": row["available_capacity (Ah)"],
+        },
+    }
+
+
+def _charge_time_rule_prediction(payload: dict[str, Any], model_result: dict[str, Any]) -> dict[str, Any]:
+    if not model_result.get("out_of_distribution"):
+        return model_result
+
+    kwh_total = _number(payload.get("kwhTotal"), 0)
+    reference_power = 7.2
+    prediction = kwh_total / reference_power if reference_power > 0 else 0
+    return {
+        "target": "chargeTimeHrs",
+        "label": "预测充电时间",
+        "prediction": round(max(0, prediction), 3),
+        "unit": "小时",
+        "input": payload,
+        "method": "reference charging power rule with LightGBM reference",
+        "model_reference": model_result.get("prediction"),
+        "metrics": model_result.get("metrics", {}),
+        "out_of_distribution": model_result.get("out_of_distribution", False),
+        "range_warnings": model_result.get("range_warnings", []),
+        "drivers": {
+            "kwhTotal": kwh_total,
+            "reference_power_kw": reference_power,
         },
     }
 
@@ -688,6 +818,34 @@ def _enrich_session_prediction_payload(payload: dict[str, Any]) -> dict[str, Any
     return enriched
 
 
+def _tariff_fee_prediction(payload: dict[str, Any], model_result: dict[str, Any] | None = None) -> dict[str, Any]:
+    kwh_total = _number(payload.get("kwhTotal"), 0)
+    start_hour = int(_number(payload.get("startTime"), 12)) % 24
+    base_price = 0.78
+    time_adjustment = 0.18 if 8 <= start_hour <= 22 else -0.08
+    service_fee = 0.12 * kwh_total
+    prediction = max(0, kwh_total * (base_price + time_adjustment) + service_fee)
+    response: dict[str, Any] = {
+        "target": "chargingFees",
+        "label": "预测充电费用",
+        "prediction": round(prediction, 2),
+        "unit": "元",
+        "input": payload,
+        "method": "time-of-use tariff rule with LightGBM reference",
+        "drivers": {
+            "kwhTotal": kwh_total,
+            "unit_price": round(base_price + time_adjustment, 3),
+            "service_fee": round(service_fee, 3),
+        },
+    }
+    if model_result:
+        response["model_reference"] = model_result.get("prediction")
+        response["metrics"] = model_result.get("metrics", {})
+        response["out_of_distribution"] = model_result.get("out_of_distribution", False)
+        response["range_warnings"] = model_result.get("range_warnings", [])
+    return response
+
+
 def predict_custom(target: str, payload: dict[str, Any], charge_time_predictor) -> dict[str, Any]:
     if target == "remaining_soc":
         return _predict_remaining_soc(payload)
@@ -697,7 +855,12 @@ def predict_custom(target: str, payload: dict[str, Any], charge_time_predictor) 
     try:
         from ml_models import ModelStoreError, predict_with_model
 
-        return predict_with_model(target, payload)
+        model_result = predict_with_model(target, payload)
+        if target == "charge_time":
+            return _charge_time_rule_prediction(payload, model_result)
+        if target == "fee":
+            return _tariff_fee_prediction(payload, model_result)
+        return model_result
     except ModelStoreError as exc:
         raise ResultStoreError(str(exc)) from exc
 
